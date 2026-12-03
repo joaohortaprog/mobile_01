@@ -563,6 +563,9 @@ MonoBehaviour:
   - {fileID: 6100795199617227479, guid: 9812c87c4d816a14eb9e737488ab1276, type: 3}
   levelSectionsFinish:
   - {fileID: 7615744857831970138, guid: 2317e618a9edcaa4aac992498e06bc7b, type: 3}
+  scalingTime: 0.1
+  scalingDelay: 0.05
+  ease: 27
   _index: 0
   _currentLevel: {fileID: 0}
   _spawnedSections: []

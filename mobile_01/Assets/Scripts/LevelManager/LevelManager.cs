@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class LevelManager : MonoBehaviour
 {
@@ -13,6 +14,11 @@ public class LevelManager : MonoBehaviour
     public List<LevelSectionBase> levelSectionsStart;
     public List<LevelSectionBase> levelSections;
     public List<LevelSectionBase> levelSectionsFinish;
+
+    [Header("Scaling")]
+    public float scalingTime = 0.2f;
+    public float scalingDelay = 0.1f;
+    public Ease ease = Ease.OutBack;
 
 
     //public float timeBetweenSections = .3f;
@@ -83,6 +89,24 @@ public class LevelManager : MonoBehaviour
         }
 
         ColorManager.Instance.ChangeColorByType(_currentLevel.artType);
+
+        StartCoroutine(ScaleSectionsByTime());
+    }
+
+    IEnumerator ScaleSectionsByTime()
+    {
+        foreach(var p in _spawnedSections)
+        {
+            p.transform.localScale = Vector3.zero;
+        }
+
+        yield return null;
+
+        for (int i = 0; i < _spawnedSections.Count; i++) 
+        {
+            _spawnedSections[i].transform.DOScale(1, scalingTime).SetEase(ease);
+            yield return new WaitForSeconds(scalingDelay);
+        }
     }
 
     private void CreateLevelSection(List<LevelSectionBase> list)

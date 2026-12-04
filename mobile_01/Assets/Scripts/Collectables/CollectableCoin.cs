@@ -11,7 +11,7 @@ public class CollectableCoin : CollectableBase
 
     private void Start()
     {
-        //CoinsAnimationManager.Instance.RegisterCoin(this);
+        CoinAnimationManager.Instance.RegisterCoin(this);
     }
 
     protected override void Collect()

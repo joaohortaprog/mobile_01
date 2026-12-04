@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   artType: 0
   numberOfStartSections: 1
-  numberOfSections: 5
+  numberOfSections: 8
   numberOfFinishSections: 1

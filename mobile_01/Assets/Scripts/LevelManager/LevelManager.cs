@@ -91,6 +91,7 @@ public class LevelManager : MonoBehaviour
         ColorManager.Instance.ChangeColorByType(_currentLevel.artType);
 
         StartCoroutine(ScaleSectionsByTime());
+               
     }
 
     IEnumerator ScaleSectionsByTime()
@@ -107,6 +108,8 @@ public class LevelManager : MonoBehaviour
             _spawnedSections[i].transform.DOScale(1, scalingTime).SetEase(ease);
             yield return new WaitForSeconds(scalingDelay);
         }
+
+        CoinAnimationManager.Instance.StartAnimation();
     }
 
     private void CreateLevelSection(List<LevelSectionBase> list)

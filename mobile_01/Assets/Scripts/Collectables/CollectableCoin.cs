@@ -39,6 +39,6 @@ public class CollectableCoin : CollectableBase
         base.OnCollect();
         coinCollider.enabled = false;
         collect = true;
-        //PlayerController.Instance.Bounce();
+        PlayerController.Instance.Bounce();
     }
 }

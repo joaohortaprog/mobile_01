@@ -9,12 +9,22 @@ public class MovementHelper : MonoBehaviour
     public float duration = 1.0f;
 
     private int _index = 0;
+    private Coroutine _movementCoroutine;
 
     public void Start()
     {
         transform.position = positions[0].transform.position;
-        NextIndex();    
-        StartCoroutine(StartMovement());
+        NextIndex();
+        _movementCoroutine = StartCoroutine(StartMovement());
+    }
+
+    public void StopMovement()
+    {
+        if (_movementCoroutine != null)
+        {
+            StopCoroutine(_movementCoroutine);
+            _movementCoroutine = null;
+        }
     }
 
     private void NextIndex()
@@ -32,13 +42,19 @@ public class MovementHelper : MonoBehaviour
         {
             var currentPosition = transform.position;
 
-            while(time < duration)
+            while (time < duration)
             {
-                transform.position = Vector3.Lerp(currentPosition, positions[_index].transform.position, (time / duration));
+                transform.position = Vector3.Lerp(
+                    currentPosition,
+                    positions[_index].position,
+                    time / duration
+                );
 
                 time += Time.deltaTime;
                 yield return null;
             }
+
+            transform.position = positions[_index].position;
 
             NextIndex();
             time = 0;

@@ -777,6 +777,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7148444987325267100}
     m_Modifications:
+    - target: {fileID: 635091040463961094, guid: a9f831d6fd234fb4f9fe8b29a2c8794d, type: 3}
+      propertyPath: _movementHelper
+      value: 
+      objectReference: {fileID: 976597003353112599}
     - target: {fileID: 7737926546166447712, guid: a9f831d6fd234fb4f9fe8b29a2c8794d, type: 3}
       propertyPath: m_RootOrder
       value: 5

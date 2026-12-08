@@ -204,6 +204,7 @@ GameObject:
   - component: {fileID: 4228833037931460936}
   - component: {fileID: 2589092092788073044}
   - component: {fileID: 3829695085145042422}
+  - component: {fileID: 8265770725337639639}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -288,6 +289,21 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &8265770725337639639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5957901603849328938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7285d2d2a0825e4392dc6903c9f287c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderer: {fileID: 2589092092788073044}
+  colorChangeDuration: 1
+  startColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &7148444987325267101
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +558,7 @@ GameObject:
   - component: {fileID: 7148444988314594304}
   - component: {fileID: 7148444988314594305}
   - component: {fileID: 7148444988314594430}
+  - component: {fileID: 6500887675565958112}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -626,6 +643,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &6500887675565958112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7148444988314594428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7285d2d2a0825e4392dc6903c9f287c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderer: {fileID: 7148444988314594305}
+  colorChangeDuration: 1
+  startColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &9039472004935819101
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,6 +670,7 @@ GameObject:
   - component: {fileID: 7296417694181416382}
   - component: {fileID: 5930755274346138186}
   - component: {fileID: 1491545414820451491}
+  - component: {fileID: 8854156078101023889}
   m_Layer: 0
   m_Name: Cylinder2
   m_TagString: Untagged
@@ -722,6 +755,21 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &8854156078101023889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9039472004935819101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7285d2d2a0825e4392dc6903c9f287c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderer: {fileID: 5930755274346138186}
+  colorChangeDuration: 1
+  startColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1001 &1774457443908621128
 PrefabInstance:
   m_ObjectHideFlags: 0

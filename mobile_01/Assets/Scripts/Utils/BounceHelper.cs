@@ -13,6 +13,7 @@ public class BounceHelper : MonoBehaviour
     
     public void Bounce()
     {
+        Debug.Log("Bounce ativado");
         transform.DOScale(scaleBounce, scaleDuration).SetEase(ease).SetLoops(2, LoopType.Yoyo);
     }
 

@@ -18,6 +18,7 @@ public class PlayerController : Singleton<PlayerController>
     public string tagToCheckEnemy = "Enemy";
     public string tagToCheckEndLine = "EndLine";
 
+    [Header("Game Screens")]
     public GameObject startScreen;    
     public GameObject endScreen;
 
@@ -31,6 +32,9 @@ public class PlayerController : Singleton<PlayerController>
 
     [Header("Animation")]
     public AnimatorManager animatorManager;
+    public GameObject characterScale;
+    public float characterScaleDuration = 1f;
+    public Ease characterEase = Ease.Linear;
     
     [SerializeField] private BounceHelper _bounceHelper;
 
@@ -45,7 +49,8 @@ public class PlayerController : Singleton<PlayerController>
     private void Start() 
     { 
         _startPosition = transform.position; 
-        ResetSpeed(); 
+        ResetSpeed();
+        CharacterScale();
     }
 
     public void Bounce()
@@ -54,6 +59,11 @@ public class PlayerController : Singleton<PlayerController>
         {
             _bounceHelper.Bounce();
         }
+    }
+
+    private void CharacterScale()
+    {
+        characterScale.transform.DOScale(1, characterScaleDuration).SetEase(characterEase);
     }
 
     // Update is called once per frame

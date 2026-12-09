@@ -182,7 +182,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 200287345}
-  m_LocalRotation: {x: 0.28358096, y: 3e-45, z: -1e-45, w: 0.9589483}
+  m_LocalRotation: {x: 0.28358096, y: -1e-45, z: -0, w: 0.9589483}
   m_LocalPosition: {x: 0, y: 4.8599997, z: -9.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -1163,7 +1163,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.28358096, y: 3e-45, z: -1e-45, w: 0.9589483}
+  m_LocalRotation: {x: 0.28358096, y: -1e-45, z: 0, w: 0.9589483}
   m_LocalPosition: {x: 0, y: 4.8599997, z: -9.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -1995,8 +1995,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b149065afafd2fb4a9dd85139ad852cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleDuration: 0.1
-  scaleBounce: 1.2
+  scaleDuration: 0.2
+  scaleBounce: 1.25
   ease: 1
 --- !u!65 &2024630073
 BoxCollider:
@@ -2069,7 +2069,7 @@ Transform:
   m_GameObject: {fileID: 2024630071}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.55, z: -3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_Children:
   - {fileID: 392635458}
   - {fileID: 1334789528}
@@ -2116,6 +2116,9 @@ MonoBehaviour:
   uiTextPowerUp: {fileID: 392635459}
   coinCollector: {fileID: 1334789524}
   animatorManager: {fileID: 1399358420}
+  characterScale: {fileID: 2024630071}
+  characterScaleDuration: 1
+  characterEase: 1
   _bounceHelper: {fileID: 2024630072}
 --- !u!1 &2026298812
 GameObject:

@@ -3,7 +3,6 @@ using Personal.Core.Singleton;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 
 public class CoinAnimationManager : Singleton<CoinAnimationManager>
 {
@@ -13,7 +12,6 @@ public class CoinAnimationManager : Singleton<CoinAnimationManager>
     public float scalingTime = 0.2f;
     public float scalingDelay = 0.1f;
     public Ease ease = Ease.OutBack;
-
 
     private void Update()
     {
@@ -25,16 +23,19 @@ public class CoinAnimationManager : Singleton<CoinAnimationManager>
 
     public void RegisterCoin(CollectableCoin i)
     {
-        if (!items.Contains(i))
+        if (i != null && !items.Contains(i))
         {
             items.Add(i);
             i.transform.localScale = Vector3.zero;
-
         }
     }
 
     public void StartAnimation()
     {
+        StopAllCoroutines();
+
+        items.RemoveAll(p => p == null);
+
         StartCoroutine(ScaleCoinsByTime());
     }
 
@@ -42,24 +43,28 @@ public class CoinAnimationManager : Singleton<CoinAnimationManager>
     {
         foreach (var p in items)
         {
-            p.transform.localScale = Vector3.zero;
+            if (p != null)
+            {
+                p.transform.DOKill();
+                p.transform.localScale = Vector3.zero;
+            }
         }
-
-        //Sort(); NÃO FOI NECESSÁRIO USAR NESSE PROJETO, DEPOIS QUE EU CORRIGI
-        // UM ERRO NO PFB_COIN
 
         yield return null;
 
         for (int i = 0; i < items.Count; i++)
         {
-            items[i].transform.DOScale(1, scalingTime).SetEase(ease);
+            if (items[i] == null)
+            {
+                continue;
+            }
+
+            items[i].transform
+                .DOScale(1, scalingTime)
+                .SetEase(ease)
+                .SetLink(items[i].gameObject, LinkBehaviour.KillOnDestroy);
+
             yield return new WaitForSeconds(scalingDelay);
         }
     }
-
-    /*private void Sort()
-    {
-        items = items.OrderBy(
-            x => Vector3.Distance(this.transform.position, x.transform.position)).ToList();
-    }*/
 }

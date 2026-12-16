@@ -112,6 +112,7 @@ public class LevelManager : MonoBehaviour
         CoinAnimationManager.Instance.StartAnimation();
     }
 
+
     private void CreateLevelSection(List<LevelSectionBase> list)
     {
         if (list == null || list.Count == 0)
@@ -127,7 +128,10 @@ public class LevelManager : MonoBehaviour
         {
             var lastSection = _spawnedSections[_spawnedSections.Count - 1];
 
-            spawnedSection.transform.position = lastSection.sectionFinish.position;
+            Vector3 offset = lastSection.sectionFinish.position
+                           - spawnedSection.sectionStart.position;
+
+            spawnedSection.transform.position += offset;
         }
 
         var artSetup = ArtManager.Instance.GetSetupByType(_currentLevel.artType);
@@ -146,6 +150,7 @@ public class LevelManager : MonoBehaviour
 
         _spawnedSections.Add(spawnedSection);
     }
+
 
     private void CleanSpawnedSections()
     {

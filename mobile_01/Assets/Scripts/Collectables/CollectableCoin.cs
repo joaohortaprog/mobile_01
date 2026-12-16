@@ -27,7 +27,6 @@ public class CollectableCoin : CollectableBase
 
             if (Vector3.Distance(transform.position, PlayerController.Instance.transform.position) < minDistance)
             {
-                //HideItems();
                 Destroy(gameObject);
             }
         }

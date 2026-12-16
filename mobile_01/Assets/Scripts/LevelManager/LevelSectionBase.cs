@@ -4,5 +4,6 @@ using UnityEngine;
 
 public class LevelSectionBase : MonoBehaviour
 {
+    public Transform sectionStart;
     public Transform sectionFinish;
 }

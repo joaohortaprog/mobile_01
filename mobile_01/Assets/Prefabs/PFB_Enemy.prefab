@@ -140,7 +140,7 @@ Transform:
   m_GameObject: {fileID: 8265387550955066015}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 1, z: 1}
   m_Children:
   - {fileID: 6813651709242945442}
   m_Father: {fileID: 0}
@@ -222,3 +222,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tagToCheckPlayer: Player
   _bounceHelper: {fileID: 3322222973966443309}
+  _movementHelper: {fileID: 0}

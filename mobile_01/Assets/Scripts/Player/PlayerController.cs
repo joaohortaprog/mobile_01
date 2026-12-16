@@ -30,11 +30,16 @@ public class PlayerController : Singleton<PlayerController>
     [Header("Coin Setup")]
     public GameObject coinCollector;
 
-    [Header("Animation")]
+    [Header("Animation and VFX")]
     public AnimatorManager animatorManager;
     public GameObject characterScale;
     public float characterScaleDuration = 1f;
     public Ease characterEase = Ease.Linear;
+    public ParticleSystem vfxDeath;
+
+    [Header("Limits")]
+    //public float limit = 4.0f;
+    public Vector2 limitVector = new Vector2 (-4, 4);
     
     [SerializeField] private BounceHelper _bounceHelper;
 
@@ -74,6 +79,9 @@ public class PlayerController : Singleton<PlayerController>
         _pos = target.position;
         _pos.y = transform.position.y;
         _pos.z = transform.position.z;
+
+        if (_pos.x < limitVector.x) _pos.x = limitVector.x;
+        else if (_pos.x > limitVector.y) _pos.x = limitVector.y;
 
         transform.position = Vector3.Lerp(transform.position, _pos, lerpSpeed * Time.deltaTime);
         transform.Translate(transform.forward * _currentSpeed * Time.deltaTime);
@@ -134,6 +142,7 @@ public class PlayerController : Singleton<PlayerController>
     {
         _canRun = false;
         animatorManager.Play(animationType);
+        if(vfxDeath != null) vfxDeath.Play();
         endScreen.SetActive(true);
     }
 

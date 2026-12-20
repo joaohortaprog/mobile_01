@@ -182,7 +182,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 200287345}
-  m_LocalRotation: {x: 0.28358096, y: -1e-45, z: -0, w: 0.9589483}
+  m_LocalRotation: {x: 0.28358096, y: 3e-45, z: -1e-45, w: 0.9589483}
   m_LocalPosition: {x: 0, y: 4.8599997, z: -9.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -1306,7 +1306,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
-  m_LocalRotation: {x: 0.28358096, y: -1e-45, z: 0, w: 0.9589483}
+  m_LocalRotation: {x: 0.28358096, y: 3e-45, z: -1e-45, w: 0.9589483}
   m_LocalPosition: {x: 0, y: 4.8599997, z: -9.65}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
@@ -2251,7 +2251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 597346298}
-  lerpSpeed: 9
+  lerpSpeed: 5
   speed: 5
   tagToCheckEnemy: Enemy
   tagToCheckEndLine: EndLine
@@ -2265,7 +2265,7 @@ MonoBehaviour:
   characterScaleDuration: 1
   characterEase: 1
   vfxDeath: {fileID: 924698716}
-  limit: 4
+  limitVector: {x: -4, y: 4}
   _bounceHelper: {fileID: 2024630072}
 --- !u!1 &2026298812
 GameObject:

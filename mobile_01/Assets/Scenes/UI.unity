@@ -6101,7 +6101,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Button
+  m_Text: About
 --- !u!222 &1289846039
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6244,7 +6244,7 @@ GameObject:
   - component: {fileID: 1429937913}
   - component: {fileID: 1429937916}
   m_Layer: 5
-  m_Name: Placeholder_Button2
+  m_Name: About
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

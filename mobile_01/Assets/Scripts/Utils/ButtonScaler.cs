@@ -17,7 +17,7 @@ public class ButtonScaler : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     void Awake()
     {
-        _defaultScale = transform.localScale;
+        _defaultScale = Vector3.one;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

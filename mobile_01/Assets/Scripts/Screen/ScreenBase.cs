@@ -9,7 +9,7 @@ namespace Screens
 
     public enum ScreenType
     {
-        Panel,
+        Start_Screen,
         Info_Panel,
         Shop
     }
@@ -36,20 +36,20 @@ namespace Screens
         }
 
         [Button]
-        protected virtual void Show()
+        public virtual void Show()
         {
             Debug.Log("Show");
             ShowObjects();
         }
 
         [Button]
-        protected virtual void Hide()
+        public virtual void Hide()
         {
             Debug.Log("Hide");
             HideObjects();
         }
 
-        private void ShowObjects()
+        public void ShowObjects()
         {
             if (!Application.isPlaying)
             {
@@ -77,7 +77,7 @@ namespace Screens
 
         }
 
-        private void StartType()
+        public void StartType()
         {
             for (int i = 0; i < listOfPhrases.Count; i++)
             {
@@ -85,7 +85,7 @@ namespace Screens
             }
         }
 
-        private void ForceShowObjects()
+        public void ForceShowObjects()
         {
             foreach (var i in listOfObjects)
             {
@@ -94,7 +94,7 @@ namespace Screens
             }
         }
 
-        private void HideObjects()
+        public void HideObjects()
         {
             foreach (var i in listOfObjects)
             {
